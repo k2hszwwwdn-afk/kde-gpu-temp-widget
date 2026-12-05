@@ -8,6 +8,8 @@ Kirigami.FormLayout {
     property bool cfg_transparentBackgroundDefault
     property string cfg_textColor
     property string cfg_textColorDefault
+    property string cfg_temperatureUnit
+    property string cfg_temperatureUnitDefault
     property string title
 
     function hexOf(c) {
@@ -19,6 +21,21 @@ Kirigami.FormLayout {
         id: transparentCheck
         Kirigami.FormData.label: i18n("Appearance:")
         text: i18n("Transparent background")
+    }
+
+    QQC2.RadioButton {
+        id: celsiusButton
+        Kirigami.FormData.label: i18n("Temperature unit:")
+        text: i18n("Celsius")
+        checked: cfg_temperatureUnit !== "fahrenheit"
+        onToggled: if (checked) cfg_temperatureUnit = "celsius"
+    }
+
+    QQC2.RadioButton {
+        id: fahrenheitButton
+        text: i18n("Fahrenheit")
+        checked: cfg_temperatureUnit === "fahrenheit"
+        onToggled: if (checked) cfg_temperatureUnit = "fahrenheit"
     }
 
     KQuickControls.ColorButton {
