@@ -59,14 +59,28 @@ PlasmoidItem {
             radius: 6
         }
 
-        PlasmaComponents.Label {
+        Column {
             anchors.centerIn: parent
-            text: root.displayTemp
-            color: root.textCol
-            font.pixelSize: Math.round(parent.height * 0.45)
-            font.bold: true
-            style: root.transparent ? Text.Raised : Text.Normal
-            styleColor: "#000000"
+            spacing: 4
+
+            PlasmaComponents.Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: i18n("GPU temp")
+                color: root.textCol
+                font.bold: true
+                style: root.transparent ? Text.Raised : Text.Normal
+                styleColor: "#000000"
+            }
+
+            PlasmaComponents.Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.displayTemp
+                color: root.textCol
+                font.pixelSize: Math.round(root.height * 0.4)
+                font.bold: true
+                style: root.transparent ? Text.Raised : Text.Normal
+                styleColor: "#000000"
+            }
         }
     }
 }
